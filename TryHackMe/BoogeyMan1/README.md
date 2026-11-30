@@ -8,11 +8,17 @@ If you want to try this room for yourself here is the link: https://tryhackme.co
 
 This room is about analysing Tactics, Techniques, and Procedures executed by a threat group, starting from initial access to achieving their objectives.
 
+The premise follows a person/group referred to as the **Boogeyman** and has sent a phishing email to Julianne containing a malicious document. She tried opening the document and her workstation has become compromised. So lets investigate!
+
 ## Email Analysis
 
-What is the email address used to send the phishing email?
+Let's check out the email that caused the attack. For this I'll be using Thunderbird to view the email.
 
-What is the email address of the victim?
+<img src="images/email.png" alt="email">
+
+We can see the email is from **agriffin@bpakcaging.xyz** and sent to **julianne.westcott@hotmail.com**
+
+
 
 What is the name of the third-party mail relay service used by the attacker based on the DKIM-Signature and List-Unsubscribe headers?
 
