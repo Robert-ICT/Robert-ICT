@@ -10,16 +10,46 @@ This room is about analysing Tactics, Techniques, and Procedures executed by a t
 
 ## Email Analysis
 
+What is the email address used to send the phishing email?
+
+What is the email address of the victim?
+
+What is the name of the third-party mail relay service used by the attacker based on the DKIM-Signature and List-Unsubscribe headers?
+
+What is the name of the file inside the encrypted attachment?
+
+What is the password of the encrypted attachment?
+
+Based on the result of the lnkparse tool, what is the encoded payload found in the Command Line Arguments field?
 
 
 ## Endpoint Security
 
+What are the domains used by the attacker for file hosting and C2? Provide the domains in alphabetical order. (e.g. a.domain.com,b.domain.com)
 
+What is the name of the enumeration tool downloaded by the attacker?
+
+What is the file accessed by the attacker using the downloaded sq3.exe binary? Provide the full file path with escaped backslashes.
+
+What is the software that uses the file in Q3?
+
+What is the name of the exfiltrated file?
+
+What type of file uses the .kdbx file extension?
+
+What is the encoding used during the exfiltration attempt of the sensitive file?
+
+What is the tool used for exfiltration?
 
 ## Network Traffic Analysis
 
+What software is used by the attacker to host its presumed file/payload server?
 
+What HTTP method is used by the C2 for the output of the commands executed by the attacker?
 
-## Conclusion
+What is the protocol used during the exfiltration activity?
 
+What is the password of the exfiltrated file?
+
+What is the credit card number stored inside the exfiltrated file?
 
