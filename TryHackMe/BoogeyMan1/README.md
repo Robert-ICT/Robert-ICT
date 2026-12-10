@@ -54,31 +54,56 @@ After decoding in cyber chef we get:
 
 ## Endpoint Security
 
-What are the domains used by the attacker for file hosting and C2? Provide the domains in alphabetical order. (e.g. a.domain.com,b.domain.com)
+We know that the attack is using powershell, so we will look at powershell logs and see what's going on.
 
-What is the name of the enumeration tool downloaded by the attacker?
+I'll be using **jq** to analyse the powershell logs.
 
-What is the file accessed by the attacker using the downloaded sq3.exe binary? Provide the full file path with escaped backslashes.
+<img src="images/jq_result.png" alt="result from jq">
 
-What is the software that uses the file in Q3?
+Looking at what the logs say, we see that the **bpakcaging** domain has 2 different subdomains, **cdn** and **files**. We can also see that the attacker tries to download a powershell script from GitHub called **Invoke-Seatbelt.ps1**. Looking into what this file does, it turns out it's a tool which collects telemetry data.
 
-What is the name of the exfiltrated file?
+We also see that the attacker tries to access **plum.sqlite** using **sq3.exe**. **plum.sqlite** is a file which stores users sticky notes locally on a device. On this device we can see the user is using **Microsoft Sticky Notes**. **sq3.exe** is likely a shorthand name for **sqlite3.exe** which is a tool that can be used to look at **SQL** files through a shell
 
-What type of file uses the .kdbx file extension?
+The attacker has also managed to exfiltrate a file called **protected_data.kdbx** using **nslookup**. **.kdbx** is a file extension which is utilised by **KeePass**. If we look deeper into how the attacker exfiltrated the file, we can see they split the file into pieces and converted the strings into **hex**.
 
-What is the encoding used during the exfiltration attempt of the sensitive file?
-
-What is the tool used for exfiltration?
+Lastly, we can also see that the data is being sent to **167.71.211.113**.
 
 ## Network Traffic Analysis
 
-What software is used by the attacker to host its presumed file/payload server?
+Now that we know what the attacker has done, we need to understand what the network looked like while this exfiltration was happening.
 
-What HTTP method is used by the C2 for the output of the commands executed by the attacker?
+Firstly, I tried searching for **bpakcaging** and I found this within the tcp stream. We can see that the attackers server is using **Python**.
 
-What is the protocol used during the exfiltration activity?
+<img src="images/bpakcaging_search.png" alt="bpakcaging search">
 
-What is the password of the exfiltrated file?
+Earlier in the investigation we learnt that data was being exfiltrated using **nslookup** and being sent to **167.71.211.113**. I did a search, and we can clearly see by the results that the data is being exfiltrated using the **DNS Tunneling** technique.
 
-What is the credit card number stored inside the exfiltrated file?
+<img src="images/dns_tunneling.png" alt="dns_tunneling">
 
+So now that we know exactly what's going on, it's time to see what was exfiltrated.
+
+I tried manually searching some of the packets and I found this:
+
+<img src="images/password.png" alt="password">
+
+We can see a master password header, followed by the string that I highlighted, which is likely the password for the **KeePass** file
+
+For the next part I'll be using **tshark** because we need to fetch the hex values for several of the dns packets.
+
+<img src="images/tshark_output.png" alt="tshark output">
+
+I saved this value and cleaned up the junk string text in cyberchef. I try to save the output as a file:
+
+<img src="images/cyber_chef_file_key.png" alt="key">
+
+I don't have KeePass already installed, so I installed it quickly which you can find [here](https://keepass.info).
+
+I opened the file using KeePass and put in the password:
+
+<img src="images/key_password.png" alt="password for keepass">
+
+Opening the file reveals this:
+
+<img src="images/keepass_contents.png" alt="keepass contents">
+
+And that's the end of the room!
