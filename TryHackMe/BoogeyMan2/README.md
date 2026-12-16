@@ -80,4 +80,4 @@ We also have some base64 which when translated gives us the IP address we found 
 
 Doing a Google search of this string reveals this is a Powershell C2 stager, it downloads an encrypted payload from a remote server, decrypts it, and then executes. If you are interested in this you can find it [here](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell).
 
-And that's the end of the room! In the TryHackMe lab the last part was completely unecessary for the room, but i decided to look further into it because I thought it was interesting.
+And that's the end of the room! In the TryHackMe lab the last part was completely necessary for the room, but I decided to look further into it because I thought it was interesting.
