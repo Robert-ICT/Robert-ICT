@@ -2,7 +2,7 @@
 
 As stated previously, the Windows 11 version being used is Windows 11 Enterprise edition. This is because this version of windows is built to be managed by an IT management system and have strict controls.
 
-I'll be skipping the installation process because I use default settings.
+I'll be skipping the installation process because I used the default settings.
 
 Once the machine is running, I set the IP address to **192.168.50.30**, the subnet to **255.255.255.0**, and the DNS server to **192.168.50.20** (the active directory).
 
