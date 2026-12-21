@@ -10,3 +10,13 @@ As with the previous Boogeyman labs, this room is about phishing. A user gets tr
 
 ## Investigation
 
+The Boogeyman is back, and has compromised one of the employees of Quick Logistics LLC. An employee account was compromised and now its being used to target the CEO, Evan Hutchinson.
+![email.png](images/email.png)
+
+
+The security team received a report about a phishing email and investigated Evan's workstation. It turns out Evan opened an attachment from the compromised email account called **ProjectFinancialSummary_Q3.pdf**.
+![PDF_File.png](images/PDF_File.png)
+
+Additionally, the security team observed a file in the ISO payload.
+![ISO_file.png](images/ISO_file.png)
+
