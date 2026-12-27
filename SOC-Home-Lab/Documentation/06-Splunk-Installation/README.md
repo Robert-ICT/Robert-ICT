@@ -10,7 +10,7 @@ Below you can see the shared folder I used.
 
 ![img.png](images/vmware_settings.png)
 
-Below you can see the commands I used to get the VM to read the shared folder and get the installer.
+To mount the shared folder to the virtual machine, I used `vmhgfs-fuse` which is a VMWare tool for mounting shared folders from the host (host referring to the machine running the hypervisor).
 
 ![img.png](images/commands.png)
 
