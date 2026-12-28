@@ -58,9 +58,13 @@ We also need to enable **Force audit policy subcategory settings**. This rule wi
 
 ![security_audit_policy.png](images/security_audit_policy.png)
 
-Lastly, we will enable **Include command line in process creation events**. You can find this policy in this directory: **Computer Configuration/Policies/Administrative Templates/System/Audit Process Creation**. The reason were enabling this policy is it adds command-line information to logs, making investigations much easier.
+We also need to enable **Include command line in process creation events**. You can find this policy in this directory: **Computer Configuration/Policies/Administrative Templates/System/Audit Process Creation**. The reason were enabling this policy is it adds command-line information to logs, making investigations much easier.
 
 ![audit_process_creation.png](images/audit_process_creation.png)
+
+Lastly, we will also need to enable **Turn on PowerShell Script Block Logging**. You can find this policy in this directory: **Computer Configuration/Policies/Administrative Templates/Windows Components/Windows Powershell**. By default, Windows won't log powershell activity that involve code execution. Obviously we want to enable and search for this because Powershell is a very common tool used for malicious actors.
+
+![powershell_logging.png](images/powershell_logging.png)
 
 ### Applying the policy to both Windows Machine's
 
