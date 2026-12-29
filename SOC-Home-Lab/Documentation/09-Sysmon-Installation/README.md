@@ -18,10 +18,20 @@ Using command prompt I ran `.\Sysmon64.exe -accepteula -i sysmonconfig-export.xm
 
 ![windows_ad_sysmon_install.png](images/windows_ad_sysmon_install.png)
 
-And just like that we have installed Sysmon!
+To confirm Sysmon is installed and running I'm going check using Powershell
+
+I used this command to check: `Get-Service Sysmon64`
+
+![sysmon_running_ad.png](images/sysmon_running_ad.png)
+
+We can see that Sysmon is now installed and running!
 
 ### Windows 11 Machine
 
 For the Windows 11 machine I follow the same procedure as the Active Directory, no differences here:
 
 ![windows_11_sysmon_install.png](images/windows_11_sysmon_install.png)
+
+Check to see that Sysmon is running:
+
+![sysmon_running_windows_11.png](images/sysmon_running_windows_11.png)
