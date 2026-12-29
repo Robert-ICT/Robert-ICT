@@ -62,7 +62,7 @@ We also need to enable **Include command line in process creation events**. You 
 
 ![audit_process_creation.png](images/audit_process_creation.png)
 
-Lastly, we will also need to enable **Turn on PowerShell Script Block Logging**. You can find this policy in this directory: **Computer Configuration/Policies/Administrative Templates/Windows Components/Windows Powershell**. By default, Windows won't log powershell activity that involve code execution. Obviously we want to enable and search for this because Powershell is a very common tool used for malicious actors.
+Lastly, we will also need to enable **Turn on PowerShell Script Block Logging** and **Turn on Module Logging**. You can find this policy in this directory: **Computer Configuration/Policies/Administrative Templates/Windows Components/Windows Powershell**. By default, Windows won't log powershell activity that involve code execution. We want to enable and search for this because Powershell is a common tool used for malicious actors.
 
 ![powershell_logging.png](images/powershell_logging.png)
 
